@@ -1,0 +1,6 @@
+{
+  "name": "Portfolio Manager",
+  "description": "Manage, authenticate, and organize portfolio project links, repositories, and live demos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
