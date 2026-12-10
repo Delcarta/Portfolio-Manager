@@ -101,7 +101,6 @@ export default function App() {
   // Focus refs for keyboard-friendly navigation
   const usernameInputRef = useRef<HTMLInputElement | null>(null);
   const titleInputRef = useRef<HTMLInputElement | null>(null);
-  const filterInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadProjects = useCallback(async (tag?: string) => {
     const normalizedTag = tag?.trim() ?? '';
@@ -425,13 +424,6 @@ export default function App() {
     setAuthError(null);
   };
 
-  const handleFocusFilter = () => {
-    if (filterInputRef.current) {
-      filterInputRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      filterInputRef.current.focus({ preventScroll: true });
-    }
-  };
-
   const handleScrollToProjects = () => {
     document.getElementById('projects-section')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -450,7 +442,6 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         onLogout={handleLogout}
         onFocusAdmin={handleFocusAdmin}
-        onFocusFilter={handleFocusFilter}
         onScrollToProjects={handleScrollToProjects}
       />
 
@@ -552,7 +543,6 @@ export default function App() {
               isAuthenticated={Boolean(token)}
               editingProjectId={editingProject?.id ?? null}
               deletingProjectId={deletingProjectId}
-              filterInputRef={filterInputRef}
               onViewModeChange={setViewMode}
               onTagFilterChange={setTagFilter}
               onFilterSubmit={handleFilterSubmit}

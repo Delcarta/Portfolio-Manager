@@ -8,7 +8,6 @@ interface HeaderProps {
   onToggleTheme: () => void;
   onLogout: () => void;
   onFocusAdmin: () => void;
-  onFocusFilter: () => void;
   onScrollToProjects: () => void;
 }
 
@@ -19,7 +18,6 @@ export function Header({
   onToggleTheme,
   onLogout,
   onFocusAdmin,
-  onFocusFilter,
   onScrollToProjects,
 }: HeaderProps) {
   const isDark = theme === 'dark';
@@ -47,37 +45,7 @@ export function Header({
           <span>Portfolio Manager</span>
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <button
-            type="button"
-            onClick={onScrollToProjects}
-            className="whitespace-nowrap shrink-0 py-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded cursor-pointer"
-          >
-            Projects
-          </button>
-          <button
-            type="button"
-            onClick={onFocusFilter}
-            className="whitespace-nowrap shrink-0 py-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded cursor-pointer"
-          >
-            Filter by Tag
-          </button>
-          <button
-            type="button"
-            onClick={onFocusAdmin}
-            aria-expanded={!isAuthenticated ? isAdminPanelOpen : undefined}
-            className={`whitespace-nowrap shrink-0 py-1 hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded cursor-pointer ${
-              !isAuthenticated && isAdminPanelOpen
-                ? 'text-slate-900 dark:text-white underline'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            {isAuthenticated ? 'Add Project' : 'Admin Access'}
-          </button>
-        </nav>
-
-        {/* Zone 3: Theme switch & primary action */}
+        {/* Theme switch & primary action */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"

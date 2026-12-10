@@ -1,4 +1,4 @@
-import { FormEvent, Fragment, RefObject, useEffect, useState } from 'react';
+import { FormEvent, Fragment, useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -163,7 +163,6 @@ interface ProjectDirectoryProps {
   isAuthenticated: boolean;
   editingProjectId: string | null;
   deletingProjectId: string | null;
-  filterInputRef: RefObject<HTMLInputElement | null>;
   onViewModeChange: (mode: DirectoryViewMode) => void;
   onTagFilterChange: (value: string) => void;
   onFilterSubmit: (e: FormEvent) => void;
@@ -190,7 +189,6 @@ export function ProjectDirectory({
   isAuthenticated,
   editingProjectId,
   deletingProjectId,
-  filterInputRef,
   onViewModeChange,
   onTagFilterChange,
   onFilterSubmit,
@@ -404,7 +402,6 @@ export function ProjectDirectory({
               aria-hidden="true"
             />
             <input
-              ref={filterInputRef}
               id="tag-filter-input"
               type="text"
               placeholder="Filter by tag (e.g., C#, React)"
